@@ -1,5 +1,5 @@
 // Приложение кэшируется при установке. Фото отдельно: cache-first, догружаются в фоне и не качаются заново при обновлении.
-const VER='podhod-38ef1fe06b',FOTO='podhod-foto-0f5bb27c',FILES=['./',
+const VER='podhod-1ce21e1d2e',FOTO='podhod-foto-0f5bb27c',FILES=['./',
 'app.css',
 'app.js',
 'assets/logo.webp',
