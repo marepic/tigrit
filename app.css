@@ -200,3 +200,8 @@ input[type=checkbox]:checked{background:var(--accent-lime)!important}input[type=
 .em svg{width:24px;height:24px}.em.big svg{width:34px;height:34px}
 .sws{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sws.cl{grid-template-columns:repeat(4,minmax(0,1fr))}.sws.cl button{height:46px}.ics button{border:1px solid var(--border-subtle)}.sws svg{width:32px;height:32px}.sws.cl svg{width:22px;height:22px}
 .lkp{display:flex;gap:14px;align-items:flex-end}.lkp .f{flex:1;min-width:0}.lkp .em{width:58px;height:58px}.lkp .em svg{width:40px;height:40px}
+
+/* iOS 26: у приложения с экрана «Домой» окно короче экрана на высоту полосы с часами (WebKit 301108). Документ ростом с экран возвращает полную высоту. */
+@media (display-mode:standalone){html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top)));overflow-y:auto;overscroll-behavior:none}
+/* верхние 12 точек под часами iOS 26 размывает */
+.hd{padding-top:calc(24px + env(safe-area-inset-top))}.sh{padding-top:calc(14px + env(safe-area-inset-top))}#low .sh{padding-top:6px}.wh{padding-top:calc(14px + env(safe-area-inset-top))}}
