@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>TIGRIT, дневник тренировок</title>
+<meta name="claude:search" content="Трекер силовых тренировок на русском языке, похожий на Liftosaur. Загружаешь программу текстом, приложение ведёт по подходам, считает отдых, показывает фото техники и хранит историю. Есть календарь, графики, рекорды, замеры и отчёт для разбора в Claude. Тёмный плотный интерфейс, оранжевый для действий, лайм для сделанного, знак тигра.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1117">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TIGRIT">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<script>window.APP_WEB=true;if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>setTimeout(()=>r.active.postMessage('foto'),3000)).catch(()=>{}))</script>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="main"></main>
+<nav id="tabs" aria-label="Разделы"></nav>
+<div id="sheet"></div>
+<div id="low"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Для работы приложения нужен JavaScript.</noscript>
+<script src="ex.js"></script>
+<script src="programs.js"></script>
+<script src="core.js"></script>
+<script src="mascot.js"></script>
+<script src="body.js"></script>
+<script src="icons.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
