@@ -1,5 +1,5 @@
 // Приложение кэшируется при установке. Фото отдельно: cache-first, догружаются в фоне и не качаются заново при обновлении.
-const VER='podhod-8aff947a97',FOTO='podhod-foto-0f5bb27c',FILES=['./',
+const VER='podhod-8592da00fa',FOTO='podhod-foto-0f5bb27c',FILES=['./',
 'app.css',
 'app.js',
 'apple-touch-icon.png',

@@ -142,7 +142,7 @@ input[type=checkbox]:checked{background:var(--accent-lime)!important}input[type=
 .prog i{background:linear-gradient(90deg,var(--accent-lime) var(--k),var(--border-strong) var(--k))}.prog button{height:28px}.prog .on i{box-shadow:0 0 0 1.5px var(--bg-app),0 0 0 3px var(--accent-orange);height:8px}
 .eh h2{font:700 17px/1.25 var(--font-body);letter-spacing:0}
 .tb{display:grid;gap:3px;margin-top:8px}.tr{display:grid;grid-template-columns:62px minmax(0,1fr) minmax(0,1fr) 44px 44px;gap:6px;align-items:center;min-height:52px;border-radius:var(--radius-md);padding:0 4px;text-align:center;border:1.5px solid transparent}.tr.th0{min-height:24px;font-size:12px;font-weight:600;color:var(--mut)}
-.tr .n{min-height:44px;font:800 20px/1 var(--c);color:var(--mut)}.tr .n small{display:block;font:500 12px/1.2 var(--font-body);white-space:nowrap}.tr .v{min-height:44px;border-radius:var(--radius-sm);background:var(--bg-input);border:1px solid var(--border-subtle);color:var(--mut)}.tr .re0{min-height:44px;border-radius:var(--radius-sm);font-weight:700;color:var(--text-muted);border:1px solid transparent}.tr .re0.rl{color:var(--rpe-low-text)}
+.tr .n{min-height:44px;font:800 20px/1 var(--c);color:var(--mut)}.tr .n small{display:block;font:500 12px/1.2 var(--font-body);white-space:nowrap}.tr .v{min-height:44px;border-radius:var(--radius-sm);background:var(--bg-input);border:1px solid var(--border-subtle);color:var(--mut)}.tr .re0{min-height:44px;border-radius:var(--radius-sm);font-weight:700;color:var(--text-secondary);border:1px solid transparent}.tr .re0.rl{color:var(--rpe-low-text)}
 .tr .ok{width:44px;height:44px;display:grid;place-items:center;background:none!important;box-shadow:none!important}.tr .ok i{width:30px;height:30px;border-radius:50%;border:2px solid var(--border-strong);display:grid;place-items:center;color:transparent}.tr .ok svg{width:18px;height:18px}
 .tr.now{border-color:var(--accent-orange);background:var(--accent-orange-soft)}.tr.now .n,.tr.now .v{color:var(--ink)}.tr.now .v{border-color:var(--border-strong);box-shadow:none}.tr.now .ok i{border-color:var(--accent-orange)}
 .tr.at{background:none;margin:0;min-height:52px}.tr.at .v,.tr.at .n{color:var(--mut)}.tr.at .v{border-color:transparent}.tr.at .ok{animation:none}.tr.at .ok i{background:var(--accent-lime);border-color:var(--accent-lime);color:var(--text-inverse);animation:pop .22s}.tr .v.ed{box-shadow:0 0 0 2px var(--accent-orange)!important;color:var(--ink)}
@@ -205,3 +205,8 @@ input[type=checkbox]:checked{background:var(--accent-lime)!important}input[type=
 @media (display-mode:standalone){html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top)));overflow-y:auto;overscroll-behavior:none}
 /* верхние 12 точек под часами iOS 26 размывает */
 .hd{padding-top:calc(24px + env(safe-area-inset-top))}.sh{padding-top:calc(14px + env(safe-area-inset-top))}#low .sh{padding-top:6px}.wh{padding-top:calc(14px + env(safe-area-inset-top))}}
+
+/* ---------- запас повторов, пустой вес, своя программа ---------- */
+.rq button{display:grid;place-content:center;justify-items:center;gap:1px;line-height:1.05;padding:4px 0}.rq small{font:500 10px/1.1 var(--font-body);opacity:.85;letter-spacing:-.01em}
+.tr .v .q{color:var(--rpe-mid-text)}.why.w0{color:var(--rpe-mid-text)}.wh>div:first-child h1{font-size:22px}
+.okd{color:var(--accent-lime)}.li>svg:last-child,.okd svg{width:22px;height:22px;flex:none}

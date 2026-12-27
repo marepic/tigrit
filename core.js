@@ -180,7 +180,7 @@ function prs(S,ses,was){
   const old=ses.filter(x=>x.id!==S.id&&x.start<S.start),o=[],seen=new Set();
   for(const e of S.ex){const k=keyOf(e);if(seen.has(k)||!work(e).length)continue;seen.add(k);const a=was?was(k)||{n:0}:best(k,old),b=best(k,[S]);if(!a.n)continue;
     if(e.t==='w'&&b.w>a.w)o.push(`${e.name}: ${f(b.w)} кг × ${b.wr}, было ${f(a.w)} кг`);
-    else if(e.t==='w'&&b.e>a.e+.4&&b.w)o.push(`${e.name}: ${f(b.w)} кг × ${b.wr}, лучший расчётный максимум (${f(Math.round(b.e))} кг)`);
+    else if(e.t==='w'&&b.e>a.e+.4&&b.w)o.push(`${e.name}: ${f(b.w)} кг × ${b.wr}, лучший максимум на 1 раз (${f(Math.round(b.e))} кг)`);
     else if(e.t==='r'&&b.r>a.r)o.push(`${e.name}: ${b.r} ${pl(b.r,'повтор','повтора','повторов')}, было ${a.r}`);
     else if(e.t==='t'&&b.sec>a.sec)o.push(`${e.name}: ${mmss(b.sec)}, было ${mmss(a.sec)}`)}
   return o;
@@ -280,7 +280,7 @@ function delta(e,key,ses,S){
   return o.join(', ')||'без изменений';
 }
 function sessionMd(S,ses,R){
-  const min=Math.round(((S.end||Date.now())-S.start)/6e4),L=[`## ${ymd(S.start)} · ${S.pn} · неделя ${S.week}${S.cy>1?', круг '+S.cy:''} · ${S.dn}${S.ez?' · лёгкая после перерыва':''}`,'',`Длительность ${min} мин, рабочих подходов ${doneN(S)} из ${planN(S)}, повторов ${reps(S)}, объём ${f(Math.round(volume(S)))} кг.`,'','| Упражнение | dbId | План | Факт по подходам | RPE факт | Отдых план / между подходами | К прошлому разу |','|---|---|---|---|---|---|---|'];
+  const min=Math.round(((S.end||Date.now())-S.start)/6e4),L=[`## ${ymd(S.start)} · ${S.pn}${S.pid?` · неделя ${S.week}${S.cy>1?', круг '+S.cy:''}`:''} · ${S.dn}${S.ez?' · лёгкая после перерыва':''}`,'',`Длительность ${min} мин, рабочих подходов ${doneN(S)} из ${planN(S)}, повторов ${reps(S)}, объём ${f(Math.round(volume(S)))} кг.`,'','| Упражнение | dbId | План | Факт по подходам | RPE факт | Отдых план / между подходами | К прошлому разу |','|---|---|---|---|---|---|---|'];
   const lb=labels(S);
   S.ex.forEach((e,i)=>{const w=work(e),ps=e.sets.filter(s=>!s.u).map(s=>s.p),iv=w.map(s=>s.iv).filter(v=>v&&v<1800),r=w.map(s=>s.e).filter(Boolean);
     L.push('| '+[lb[i]+'. '+e.name+(e.side?' (на сторону)':'')+(e.from?` (вместо: ${e.from})`:''),e.id||'нет в базе',planLine(e.t,ps),e.skip?'пропущено':w.length?w.map(s=>fset(e.t,s)).join('; '):'не сделано',r.length?w.map(s=>s.e?f(s.e):'–').join('; '):'не указан',`${e.rest} с / ${iv.length?Math.round(iv.reduce((a,b)=>a+b)/iv.length)+' с':'–'}`,w.length?delta(e,keyOf(e),ses,S):'–'].map(cell).join(' | ')+' |')});
